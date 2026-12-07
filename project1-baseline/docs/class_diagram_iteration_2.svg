@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+  <rect width="1500" height="1050" fill="white"/>
+  <text x="750" y="45" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold">Class Diagram - Iteration 2</text>
+  <defs><marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+  <g font-family="Arial" font-size="17" stroke="#333" stroke-width="2">
+    <rect x="60" y="120" width="300" height="170" fill="#eef5ff"/><text x="210" y="150" text-anchor="middle" font-weight="bold">Product</text><line x1="60" y1="170" x2="360" y2="170"/><text x="80" y="205">- id, name, category</text><text x="80" y="235">- unitPrice, quantity</text><text x="80" y="265">- safetyStock</text>
+    <rect x="420" y="120" width="300" height="170" fill="#eef5ff"/><text x="570" y="150" text-anchor="middle" font-weight="bold">StockMovement</text><line x1="420" y1="170" x2="720" y2="170"/><text x="440" y="205">- movementId, productId</text><text x="440" y="235">- type, quantity</text><text x="440" y="265">- timestamp, note</text>
+    <rect x="780" y="120" width="300" height="170" fill="#eef5ff"/><text x="930" y="150" text-anchor="middle" font-weight="bold">DataRepository&lt;T&gt;</text><line x1="780" y1="170" x2="1080" y2="170"/><text x="800" y="215">+ loadAll()</text><text x="800" y="250">+ saveAll()</text>
+    <rect x="1140" y="120" width="300" height="170" fill="#eef5ff"/><text x="1290" y="150" text-anchor="middle" font-weight="bold">TextFileRepository&lt;T&gt;</text><line x1="1140" y1="170" x2="1440" y2="170"/><text x="1160" y="205"># fromLine()</text><text x="1160" y="235"># toLine()</text><text x="1160" y="265">+ File I/O</text>
+    <rect x="300" y="430" width="330" height="180" fill="#fff5e8"/><text x="465" y="465" text-anchor="middle" font-weight="bold">ProductTextRepository</text><line x1="300" y1="485" x2="630" y2="485"/><text x="320" y="525">- product file path</text><text x="320" y="555">+ loadAll()</text><text x="320" y="585">+ saveAll()</text>
+    <rect x="760" y="430" width="330" height="180" fill="#fff5e8"/><text x="925" y="465" text-anchor="middle" font-weight="bold">MovementTextRepository</text><line x1="760" y1="485" x2="1090" y2="485"/><text x="780" y="525">- movement file path</text><text x="780" y="555">+ loadAll()</text><text x="780" y="585">+ saveAll()</text>
+    <rect x="520" y="750" width="380" height="190" fill="#e9f8ee"/><text x="710" y="785" text-anchor="middle" font-weight="bold">InventoryService</text><line x1="520" y1="805" x2="900" y2="805"/><text x="545" y="840">+ addProduct()</text><text x="545" y="870">+ stockIn() / stockOut()</text><text x="545" y="900">+ searchProducts()</text>
+    <rect x="980" y="750" width="330" height="190" fill="#e9f8ee"/><text x="1145" y="785" text-anchor="middle" font-weight="bold">InventoryMenu</text><line x1="980" y1="805" x2="1310" y2="805"/><text x="1005" y="840">+ run()</text><text x="1005" y="870">+ input validation</text><text x="1005" y="900">+ display results</text>
+    <line x1="360" y1="205" x2="420" y2="205" marker-end="url(#arrow2)"/>
+    <line x1="360" y1="250" x2="520" y2="820" marker-end="url(#arrow2)"/>
+    <line x1="720" y1="250" x2="520" y2="820" marker-end="url(#arrow2)"/>
+    <line x1="1080" y1="205" x2="1140" y2="205" marker-end="url(#arrow2)"/>
+    <line x1="1080" y1="270" x2="925" y2="430" marker-end="url(#arrow2)"/>
+    <line x1="630" y1="610" x2="680" y2="750" marker-end="url(#arrow2)"/>
+    <line x1="1090" y1="610" x2="820" y2="750" marker-end="url(#arrow2)"/>
+    <line x1="900" y1="845" x2="980" y2="845" marker-end="url(#arrow2)"/>
+  </g>
+  <text x="750" y="1015" text-anchor="middle" font-family="Arial" font-size="16" fill="#555">Iteration 2 separates model, persistence, business logic, and CUI responsibilities.</text>
+</svg>

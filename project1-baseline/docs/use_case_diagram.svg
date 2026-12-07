@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <rect width="1400" height="850" fill="white"/>
+  <text x="700" y="45" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold">Inventory Management System - Use Case Diagram</text>
+  <rect x="470" y="100" width="650" height="650" fill="#f7fbff" stroke="#333" stroke-width="3"/>
+  <text x="795" y="135" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">Inventory Management System</text>
+  <circle cx="180" cy="390" r="58" fill="#e8f1ff" stroke="#333" stroke-width="3"/>
+  <text x="180" y="385" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold">Inventory</text>
+  <text x="180" y="410" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold">Manager</text>
+  <line x1="238" y1="390" x2="470" y2="390" stroke="#333" stroke-width="3"/>
+  <line x1="500" y1="215" x2="500" y2="615" stroke="#666" stroke-width="2"/>
+  <g font-family="Arial" font-size="18">
+    <ellipse cx="620" cy="215" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="620" y="221" text-anchor="middle">Manage Products</text>
+    <ellipse cx="620" cy="315" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="620" y="321" text-anchor="middle">Search Products</text>
+    <ellipse cx="620" cy="415" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="620" y="421" text-anchor="middle">Record Stock In</text>
+    <ellipse cx="620" cy="515" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="620" y="521" text-anchor="middle">Record Stock Out</text>
+    <ellipse cx="620" cy="615" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="620" y="621" text-anchor="middle">View Stock Status</text>
+    <ellipse cx="975" cy="315" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="975" y="321" text-anchor="middle">View Movement History</text>
+    <ellipse cx="975" cy="515" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="975" y="521" text-anchor="middle">Identify Low Stock</text>
+    <ellipse cx="975" cy="615" rx="145" ry="38" fill="#fff" stroke="#333" stroke-width="2"/><text x="975" y="621" text-anchor="middle">Persist Data</text>
+  </g>
+  <g stroke="#666" stroke-width="2">
+    <line x1="500" y1="215" x2="475" y2="215"/><line x1="500" y1="315" x2="475" y2="315"/>
+    <line x1="500" y1="415" x2="475" y2="415"/><line x1="500" y1="515" x2="475" y2="515"/>
+    <line x1="500" y1="615" x2="475" y2="615"/>
+    <line x1="765" y1="315" x2="830" y2="315"/><line x1="765" y1="515" x2="830" y2="515"/><line x1="765" y1="615" x2="830" y2="615"/>
+  </g>
+  <text x="700" y="815" text-anchor="middle" font-family="Arial" font-size="16" fill="#555">The Inventory Manager performs all product and stock operations through the CUI.</text>
+</svg>

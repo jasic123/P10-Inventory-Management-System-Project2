@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950">
+  <rect width="1500" height="950" fill="white"/>
+  <text x="750" y="45" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold">Class Diagram - Iteration 1</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+  <g font-family="Arial" font-size="18" stroke="#333" stroke-width="2">
+    <rect x="80" y="120" width="330" height="180" fill="#eef5ff"/><text x="245" y="155" text-anchor="middle" font-weight="bold">InventoryManager</text><line x1="80" y1="175" x2="410" y2="175"/><text x="100" y="210">- products: List&lt;Product&gt;</text><text x="100" y="240">+ addProduct()</text><text x="100" y="270">+ updateStock()</text>
+    <rect x="560" y="120" width="330" height="180" fill="#eef5ff"/><text x="725" y="155" text-anchor="middle" font-weight="bold">Product</text><line x1="560" y1="175" x2="890" y2="175"/><text x="580" y="210">- id, name, category</text><text x="580" y="240">- quantity, safetyStock</text><text x="580" y="270">+ getters and setters</text>
+    <rect x="1040" y="120" width="330" height="180" fill="#eef5ff"/><text x="1205" y="155" text-anchor="middle" font-weight="bold">FileManager</text><line x1="1040" y1="175" x2="1370" y2="175"/><text x="1060" y="210">+ loadProducts()</text><text x="1060" y="240">+ saveProducts()</text><text x="1060" y="270">+ loadMovements()</text>
+    <rect x="560" y="470" width="330" height="180" fill="#fff5e8"/><text x="725" y="505" text-anchor="middle" font-weight="bold">StockMovement</text><line x1="560" y1="525" x2="890" y2="525"/><text x="580" y="560">- movementId, productId</text><text x="580" y="590">- type, quantity, time</text><text x="580" y="620">+ toCsv()</text>
+    <rect x="1040" y="470" width="330" height="180" fill="#fff5e8"/><text x="1205" y="505" text-anchor="middle" font-weight="bold">MainMenu</text><line x1="1040" y1="525" x2="1370" y2="525"/><text x="1060" y="560">+ run()</text><text x="1060" y="590">+ showProducts()</text><text x="1060" y="620">+ handleInput()</text>
+    <line x1="410" y1="210" x2="560" y2="210" marker-end="url(#arrow)"/>
+    <line x1="410" y1="245" x2="1040" y2="245" marker-end="url(#arrow)"/>
+    <line x1="725" y1="300" x2="725" y2="470" marker-end="url(#arrow)"/>
+    <line x1="890" y1="560" x2="1040" y2="560" marker-end="url(#arrow)"/>
+    <line x1="1205" y1="300" x2="1205" y2="470" marker-end="url(#arrow)"/>
+  </g>
+  <text x="750" y="890" text-anchor="middle" font-family="Arial" font-size="16" fill="#555">Iteration 1 groups most responsibilities into InventoryManager and FileManager.</text>
+</svg>
