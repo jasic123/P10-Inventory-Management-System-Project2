@@ -167,6 +167,17 @@ public class InventoryServiceTest {
     }
 
     @Test
+    public void noteAtLengthLimitWithTrailingSpacesIsTrimmedAndAccepted() throws Exception {
+        Product product = addSample(1, 0);
+        String note = "n".repeat(500) + "     ";
+
+        service.stockIn(product.getId(), 1, note);
+
+        assertEquals(2, productDAO.findById(product.getId()).orElseThrow().getQuantity());
+        assertEquals("n".repeat(500), movementDAO.findAllNewestFirst().get(0).getNote());
+    }
+
+    @Test
     public void databaseFieldsCanContainTheTextFileDelimiter() throws Exception {
         Product product = service.addProduct("Cable | Adapter", "USB | HDMI",
                 new BigDecimal("12.50"), 0, 0);

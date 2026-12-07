@@ -88,7 +88,8 @@ public final class InventoryService {
                                 StockMovement.MovementType type) throws InventoryException {
         Product current = requireProduct(id);
         if (quantity <= 0) throw new InventoryException("Movement quantity must be greater than zero.");
-        validateSingleLine(note, "Movement note", 500);
+        String normalizedNote = normalizeNote(note);
+        validateSingleLine(normalizedNote, "Movement note", 500);
         if (type == StockMovement.MovementType.STOCK_OUT && quantity > current.getQuantity()) {
             throw new InventoryException("Insufficient stock. Available quantity: " + current.getQuantity() + ".");
         }
@@ -116,7 +117,7 @@ public final class InventoryService {
                 Product changed = new Product(latest.getId(), latest.getName(), latest.getCategory(),
                         latest.getUnitPrice(), changedQuantity, latest.getSafetyStock());
                 products.update(connection, changed);
-                movements.insert(connection, newMovement(latest.getId(), type, quantity, note));
+                movements.insert(connection, newMovement(latest.getId(), type, quantity, normalizedNote));
                 return null;
             });
             return expected;
@@ -134,7 +135,11 @@ public final class InventoryService {
     private StockMovement newMovement(String productId, StockMovement.MovementType type,
                                       int quantity, String note) {
         return new StockMovement(UUID.randomUUID().toString(), productId, type, quantity,
-                LocalDateTime.now(), note);
+                LocalDateTime.now(), normalizeNote(note));
+    }
+
+    private String normalizeNote(String note) {
+        return note == null ? "" : note.trim();
     }
 
     private String createProductId(String name) {
