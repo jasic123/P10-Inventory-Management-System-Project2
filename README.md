@@ -34,9 +34,11 @@ Initial quantity is recorded as an `STOCK_IN` movement. A product with movement 
 
 `ui` contains Swing screens, `controller` coordinates UI actions, `service` enforces business rules, `model` contains domain objects, `dao` contains JDBC data access, and `persistence` initializes Derby and manages transactions. Stock quantity updates and their movement records commit or roll back together.
 
-## Project knowledge base
+## Documentation
 
-The design and decision documents are in the sibling `Project2_Knowledge_Base` output folder. They distinguish course requirements from recommendations and pending team decisions.
+- [Architecture](docs/architecture.md)
+- [Test design](docs/test-design.md)
+- [Project 1 baseline](project1-baseline/README.md)
 
 ## Before submission
 
