@@ -97,22 +97,16 @@ public final class InventoryFrame extends JFrame {
     }
 
     private void addProduct() {
-        ProductFields fields = productForm(null, true);
-        if (fields == null) return;
-        runAction(() -> controller.addProduct(fields.name, fields.category, fields.price,
-                fields.quantity, fields.safetyStock), "Product added.");
+        productForm(null, true);
     }
 
     private void editProduct() {
         Product selected = selectedProduct();
         if (selected == null) return;
-        ProductFields fields = productForm(selected, false);
-        if (fields == null) return;
-        runAction(() -> controller.updateProduct(selected.getId(), fields.name, fields.category,
-                fields.price, fields.safetyStock), "Product updated.");
+        productForm(selected, false);
     }
 
-    private ProductFields productForm(Product product, boolean adding) {
+    private void productForm(Product product, boolean adding) {
         JTextField name = new JTextField(product == null ? "" : product.getName());
         JTextField category = new JTextField(product == null ? "" : product.getCategory());
         JTextField price = new JTextField(product == null ? "" : product.getUnitPrice().toPlainString());
@@ -124,12 +118,19 @@ public final class InventoryFrame extends JFrame {
         form.add(new JLabel("Unit price")); form.add(price);
         if (adding) { form.add(new JLabel("Initial quantity")); form.add(quantity); }
         form.add(new JLabel("Safety stock")); form.add(safety);
-        int choice = JOptionPane.showConfirmDialog(this, form,
-                adding ? "Add product" : "Edit product", JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE);
-        if (choice != JOptionPane.OK_OPTION) return null;
-        return new ProductFields(name.getText(), category.getText(), price.getText(),
-                quantity.getText(), safety.getText());
+        while (true) {
+            int choice = JOptionPane.showConfirmDialog(this, form,
+                    adding ? "Add product" : "Edit product", JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE);
+            if (choice != JOptionPane.OK_OPTION) return;
+            boolean succeeded = runAction(() -> {
+                if (adding) controller.addProduct(name.getText(), category.getText(), price.getText(),
+                        quantity.getText(), safety.getText());
+                else controller.updateProduct(product.getId(), name.getText(), category.getText(),
+                        price.getText(), safety.getText());
+            }, adding ? "Product added." : "Product updated.");
+            if (succeeded) return;
+        }
     }
 
     private void deleteProduct() {
@@ -151,14 +152,16 @@ public final class InventoryFrame extends JFrame {
         JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
         form.add(new JLabel("Quantity")); form.add(quantity);
         form.add(new JLabel("Note (optional)")); form.add(note);
-        int answer = JOptionPane.showConfirmDialog(this, form,
-                stockIn ? "Stock in: " + selected.getName() : "Stock out: " + selected.getName(),
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (answer != JOptionPane.OK_OPTION) return;
-        runAction(() -> {
-            if (stockIn) controller.stockIn(selected.getId(), quantity.getText(), note.getText());
-            else controller.stockOut(selected.getId(), quantity.getText(), note.getText());
-        }, stockIn ? "Stock-in recorded." : "Stock-out recorded.");
+        while (true) {
+            int answer = JOptionPane.showConfirmDialog(this, form,
+                    stockIn ? "Stock in: " + selected.getName() : "Stock out: " + selected.getName(),
+                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+            if (answer != JOptionPane.OK_OPTION) return;
+            if (runAction(() -> {
+                if (stockIn) controller.stockIn(selected.getId(), quantity.getText(), note.getText());
+                else controller.stockOut(selected.getId(), quantity.getText(), note.getText());
+            }, stockIn ? "Stock-in recorded." : "Stock-out recorded.")) return;
+        }
     }
 
     private Product selectedProduct() {
@@ -171,15 +174,17 @@ public final class InventoryFrame extends JFrame {
         return productModel.get(productTable.convertRowIndexToModel(viewRow));
     }
 
-    private void runAction(CheckedAction action, String successMessage) {
+    private boolean runAction(CheckedAction action, String successMessage) {
         try {
             action.run();
             refreshAll();
             JOptionPane.showMessageDialog(this, successMessage, "Completed",
                     JOptionPane.INFORMATION_MESSAGE);
+            return true;
         } catch (InventoryException | RuntimeException exception) {
             JOptionPane.showMessageDialog(this, exception.getMessage(), "Operation failed",
                     JOptionPane.ERROR_MESSAGE);
+            return false;
         }
     }
 
@@ -211,9 +216,6 @@ public final class InventoryFrame extends JFrame {
 
     @FunctionalInterface
     private interface CheckedAction { void run() throws InventoryException; }
-
-    private record ProductFields(String name, String category, String price,
-                                 String quantity, String safetyStock) { }
 
     private static final class ProductTableModel extends AbstractTableModel {
         private final String[] columns = {"ID", "Name", "Category", "Unit price", "Quantity", "Safety stock", "Status"};
