@@ -2,6 +2,8 @@ package com.inventory.service;
 
 import com.inventory.dao.DerbyProductDAO;
 import com.inventory.dao.DerbyStockMovementDAO;
+import com.inventory.dao.ProductDao;
+import com.inventory.dao.StockMovementDao;
 import com.inventory.model.Product;
 import com.inventory.persistence.Database;
 import com.inventory.persistence.PersistenceException;
@@ -26,8 +28,8 @@ public class InventoryServiceTest {
     private Path databasePath;
     private Database database;
     private InventoryService service;
-    private DerbyProductDAO productDAO;
-    private DerbyStockMovementDAO movementDAO;
+    private ProductDao productDAO;
+    private StockMovementDao movementDAO;
 
     @Before
     public void setUp() throws Exception {

@@ -12,11 +12,12 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class DerbyStockMovementDAO {
+public final class DerbyStockMovementDAO implements StockMovementDao {
     private final Database database;
 
     public DerbyStockMovementDAO(Database database) { this.database = database; }
 
+    @Override
     public List<StockMovement> findAllNewestFirst() {
         String sql = "SELECT * FROM STOCK_MOVEMENT ORDER BY MOVEMENT_TIME DESC, MOVEMENT_ID DESC";
         try (Connection connection = database.openConnection();
@@ -30,6 +31,7 @@ public final class DerbyStockMovementDAO {
         }
     }
 
+    @Override
     public boolean hasMovements(String productId) {
         try (Connection connection = database.openConnection();
              PreparedStatement statement = connection.prepareStatement(
@@ -41,6 +43,7 @@ public final class DerbyStockMovementDAO {
         }
     }
 
+    @Override
     public void insert(Connection connection, StockMovement movement) throws SQLException {
         String sql = "INSERT INTO STOCK_MOVEMENT "
                 + "(MOVEMENT_ID, PRODUCT_ID, MOVEMENT_TYPE, QUANTITY, MOVEMENT_TIME, NOTE) "

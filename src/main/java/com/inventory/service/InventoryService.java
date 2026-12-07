@@ -1,7 +1,7 @@
 package com.inventory.service;
 
-import com.inventory.dao.DerbyProductDAO;
-import com.inventory.dao.DerbyStockMovementDAO;
+import com.inventory.dao.ProductDao;
+import com.inventory.dao.StockMovementDao;
 import com.inventory.model.Product;
 import com.inventory.model.StockMovement;
 import com.inventory.persistence.Database;
@@ -15,11 +15,11 @@ import java.util.UUID;
 
 public final class InventoryService {
     private final Database database;
-    private final DerbyProductDAO products;
-    private final DerbyStockMovementDAO movements;
+    private final ProductDao products;
+    private final StockMovementDao movements;
 
-    public InventoryService(Database database, DerbyProductDAO products,
-                            DerbyStockMovementDAO movements) {
+    public InventoryService(Database database, ProductDao products,
+                            StockMovementDao movements) {
         this.database = database;
         this.products = products;
         this.movements = movements;

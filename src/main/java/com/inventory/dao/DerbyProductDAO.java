@@ -13,17 +13,20 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-public final class DerbyProductDAO {
+public final class DerbyProductDAO implements ProductDao {
     private final Database database;
 
     public DerbyProductDAO(Database database) { this.database = database; }
 
+    @Override
     public List<Product> findAll() { return query("SELECT * FROM PRODUCT ORDER BY PRODUCT_ID"); }
 
+    @Override
     public List<Product> findLowStock() {
         return query("SELECT * FROM PRODUCT WHERE QUANTITY <= SAFETY_STOCK ORDER BY PRODUCT_ID");
     }
 
+    @Override
     public List<Product> search(String keyword) {
         String query = keyword == null ? "" : keyword.trim();
         if (query.isEmpty()) return findAll();
@@ -41,11 +44,13 @@ public final class DerbyProductDAO {
         }
     }
 
+    @Override
     public Optional<Product> findById(String id) {
         try (Connection connection = database.openConnection()) { return findById(connection, id); }
         catch (SQLException exception) { throw new PersistenceException("Unable to find product.", exception); }
     }
 
+    @Override
     public Optional<Product> findById(Connection connection, String id) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(
                 "SELECT * FROM PRODUCT WHERE PRODUCT_ID = ?")) {
@@ -56,6 +61,7 @@ public final class DerbyProductDAO {
         }
     }
 
+    @Override
     public void insert(Connection connection, Product product) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO PRODUCT (PRODUCT_ID, NAME, CATEGORY, UNIT_PRICE, QUANTITY, SAFETY_STOCK) "
@@ -65,11 +71,13 @@ public final class DerbyProductDAO {
         }
     }
 
+    @Override
     public void update(Product product) {
         try (Connection connection = database.openConnection()) { update(connection, product); }
         catch (SQLException exception) { throw new PersistenceException("Unable to update product.", exception); }
     }
 
+    @Override
     public void update(Connection connection, Product product) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(
                 "UPDATE PRODUCT SET NAME=?, CATEGORY=?, UNIT_PRICE=?, QUANTITY=?, SAFETY_STOCK=? "
@@ -84,6 +92,7 @@ public final class DerbyProductDAO {
         }
     }
 
+    @Override
     public void deleteById(String id) {
         try (Connection connection = database.openConnection();
              PreparedStatement statement = connection.prepareStatement("DELETE FROM PRODUCT WHERE PRODUCT_ID=?")) {
