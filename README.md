@@ -44,3 +44,7 @@ The design and decision documents are in the sibling `Project2_Knowledge_Base` o
 - Commit the work incrementally under the team members' own Git identities and include `.git` in the submission ZIP.
 - Update the Assignment 2 report with actual screenshots, commit hashes, test names, AI usage, and contribution details.
 - Record a video of at most 10 minutes; every member must speak, and the video must show one AI-generated defect, its fixing commit, and its test.
+## Project 1 baseline
+
+The original Project 1 CUI implementation and design artifacts are preserved in `project1-baseline/` for traceability. That folder has its own Maven build and is not part of the root Project 2 build.
+
