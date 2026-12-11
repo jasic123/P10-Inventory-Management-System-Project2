@@ -26,9 +26,11 @@ The application creates `data/inventory-db` and its tables on first launch. To u
 - Reject invalid quantities and stock-outs that exceed available stock
 - View current stock, low-stock products, and stock movement history
 - Persist data across application restarts
-- Run JUnit 4 tests for business rules and Derby persistence
+- Run JUnit 4 tests for business rules, controller workflows, and Derby persistence
 
 Initial quantity is recorded as an `STOCK_IN` movement. A product with movement history cannot be deleted, preserving its audit trail.
+
+The current JUnit 4 suite contains 22 tests: 18 service/database tests and 4 controller workflow tests.
 
 ## Architecture
 
