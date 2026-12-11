@@ -65,6 +65,7 @@ Automated tests do not replace GUI usability checks. Before submission, still ve
 - Window layout and readability at the minimum window size.
 - Add/edit dialog validation messages.
 - Form values remain visible after validation errors.
+- Selection-dependent product actions are disabled until a row is selected.
 - Delete confirmation behavior.
 - Switching between product and movement-history tabs.
 - Persistence after closing and reopening the desktop application.

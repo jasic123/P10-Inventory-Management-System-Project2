@@ -35,6 +35,10 @@ public final class InventoryFrame extends JFrame {
     private final JTable movementTable = new JTable(movementModel);
     private final JTextField search = new JTextField(20);
     private final JCheckBox lowStockOnly = new JCheckBox("Low stock only");
+    private final JButton editButton = new JButton("Edit product");
+    private final JButton deleteButton = new JButton("Delete product");
+    private final JButton stockInButton = new JButton("Stock in");
+    private final JButton stockOutButton = new JButton("Stock out");
 
     public InventoryFrame(InventoryController controller) {
         super("Inventory Management System");
@@ -66,33 +70,37 @@ public final class InventoryFrame extends JFrame {
 
         productTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         productTable.setAutoCreateRowSorter(true);
+        productTable.getSelectionModel().addListSelectionListener(event -> {
+            if (!event.getValueIsAdjusting()) updateActionState();
+        });
         panel.add(new JScrollPane(productTable), BorderLayout.CENTER);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton add = new JButton("Add product");
-        JButton edit = new JButton("Edit product");
-        JButton delete = new JButton("Delete product");
-        JButton stockIn = new JButton("Stock in");
-        JButton stockOut = new JButton("Stock out");
+        editButton.setToolTipText("Select a product in the table first");
+        deleteButton.setToolTipText("Select a product in the table first");
+        stockInButton.setToolTipText("Select a product in the table first");
+        stockOutButton.setToolTipText("Select a product in the table first");
         actions.add(add);
-        actions.add(edit);
-        actions.add(delete);
-        actions.add(stockIn);
-        actions.add(stockOut);
+        actions.add(editButton);
+        actions.add(deleteButton);
+        actions.add(stockInButton);
+        actions.add(stockOutButton);
         panel.add(actions, BorderLayout.SOUTH);
 
         refresh.addActionListener(event -> refreshProducts());
         add.addActionListener(event -> addProduct());
-        edit.addActionListener(event -> editProduct());
-        delete.addActionListener(event -> deleteProduct());
-        stockIn.addActionListener(event -> changeStock(true));
-        stockOut.addActionListener(event -> changeStock(false));
+        editButton.addActionListener(event -> editProduct());
+        deleteButton.addActionListener(event -> deleteProduct());
+        stockInButton.addActionListener(event -> changeStock(true));
+        stockOutButton.addActionListener(event -> changeStock(false));
         lowStockOnly.addActionListener(event -> refreshProducts());
         search.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent event) { refreshProducts(); }
             public void removeUpdate(DocumentEvent event) { refreshProducts(); }
             public void changedUpdate(DocumentEvent event) { refreshProducts(); }
         });
+        updateActionState();
         return panel;
     }
 
@@ -206,7 +214,16 @@ public final class InventoryFrame extends JFrame {
                         || product.getCategory().toLowerCase(java.util.Locale.ROOT).contains(keyword)).toList();
             }
             productModel.setRows(rows);
+            updateActionState();
         } catch (RuntimeException exception) { showError(exception); }
+    }
+
+    private void updateActionState() {
+        boolean hasSelection = productTable.getSelectedRow() >= 0;
+        editButton.setEnabled(hasSelection);
+        deleteButton.setEnabled(hasSelection);
+        stockInButton.setEnabled(hasSelection);
+        stockOutButton.setEnabled(hasSelection);
     }
 
     private void showError(Exception exception) {
